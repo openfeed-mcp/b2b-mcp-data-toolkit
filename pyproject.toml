@@ -1,0 +1,11 @@
+[project]
+name = "openfeed-b2b-mcp"
+version = "1.0.0"
+description = "Zero-proxy B2B intelligence MCP server for ATS jobs/salaries, Hacker News hiring/freelance leads, Podcast host emails, Shopify/WooCommerce catalogs, and RDAP/DNS SaaS stack."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27.0", "mcp>=1.2.0"]
+
+[project.scripts]
+openfeed-b2b-mcp = "server:main"
