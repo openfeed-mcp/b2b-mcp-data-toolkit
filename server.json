@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ginfreecss1999/openfeed-b2b-mcp",
+  "title": "OpenFeed B2B Lead-Gen & Intelligence MCP",
+  "description": "Zero-proxy B2B APIs: ATS jobs/salaries, HN leads, podcast emails, e-commerce & RDAP/DNS.",
+  "repository": {
+    "url": "https://github.com/openfeed-mcp/b2b-mcp-data-toolkit",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com"
+    }
+  ]
+}
