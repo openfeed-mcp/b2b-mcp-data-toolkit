@@ -26,3 +26,12 @@ Check [`samples/B2B_Tech_Podcasts_SAMPLE_40.csv`](samples/B2B_Tech_Podcasts_SAMP
 Need the complete **219-row Verified B2B Tech Podcasts CSV** ready for immediate PR/sponsorship outreach, or want to run live custom queries?
 - **Live Self-Serve Extraction:** [Podcast Host Emails & Episodes API on Apify Store](https://apify.com/openfeed-mcp/podcast-host-emails-episodes-mcp-scraper)
 - **Download Full 219-Row Enriched CSV ($19 Instant Download):** [Get the Complete B2B & Tech Podcasts Dataset on Gumroad](https://stietz.gumroad.com/l/b2b-tech-podcasts)
+
+---
+
+## Free Sample Dataset #2: Actively Hiring Tech Companies (Salaries + DNS SaaS Stack)
+
+Check [`samples/Tech_Companies_Hiring_Signals_SAMPLE_25.csv`](samples/Tech_Companies_Hiring_Signals_SAMPLE_25.csv) for a **25-company live sample** combining ATS hiring velocity, compensation bands, DNS-verified SaaS stack, DMARC security status, and AI cold-email hooks.
+
+- **Live Self-Serve APIs:** [ATS Jobs API](https://apify.com/openfeed-mcp/ats-jobs-salary-mcp-scraper) + [Domain RDAP & SaaS Stack API](https://apify.com/openfeed-mcp/domain-whois-rdap-dns-tech-stack-mcp)
+- **Download Full 80-Company Enriched CSV ($19 Instant Download):** [Get the Tech Hiring & SaaS Stack Dataset on Gumroad](https://stietz.gumroad.com/l/tech-hiring-signals)
