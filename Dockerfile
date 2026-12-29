@@ -1,4 +1,5 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY server.py README.md LICENSE pyproject.toml ./
+COPY pyproject.toml README.md LICENSE server.py ./
+RUN pip install --no-cache-dir httpx beautifulsoup4 markdownify
 ENTRYPOINT ["python3", "/app/server.py"]
