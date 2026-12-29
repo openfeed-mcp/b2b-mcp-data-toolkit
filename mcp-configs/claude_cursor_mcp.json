@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "openfeed-b2b-apis": {
+      "url": "https://mcp.apify.com?actors=openfeed-mcp/ats-jobs-salary-mcp-scraper,openfeed-mcp/hn-who-is-hiring-freelance-leads-mcp,openfeed-mcp/podcast-host-emails-episodes-mcp-scraper,openfeed-mcp/shopify-woocommerce-product-catalog-mcp-api,openfeed-mcp/domain-whois-rdap-dns-tech-stack-mcp",
+      "note": "Authenticate via OAuth in Claude Desktop / Cursor or pass Authorization: Bearer <APIFY_TOKEN>"
+    }
+  }
+}
