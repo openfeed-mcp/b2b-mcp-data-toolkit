@@ -227,21 +227,34 @@ async def tool_ecommerce_catalog(args: dict) -> list:
 async def tool_domain_intel(args: dict) -> list:
     domains = (args.get("domains") or ["stripe.com"])[:10]
     out = []
-    async with httpx.AsyncClient(follow_redirects=True, timeout=12.0) as client:
+    transport = httpx.AsyncHTTPTransport(local_address="0.0.0.0")
+    async with httpx.AsyncClient(transport=transport, follow_redirects=True, timeout=12.0) as client:
         for raw in domains:
             dom = raw.strip().lower().split("://")[-1].split("/")[0].replace("www.", "")
             async def qdns(name, qt):
-                r = await client.get("https://dns.google/resolve", params={"name": name, "type": qt})
-                return [a.get("data", "").strip('"') for a in (r.json().get("Answer") or [])] if r.status_code == 200 else []
+                for url in ("https://cloudflare-dns.com/dns-query", "https://dns.google/resolve"):
+                    try:
+                        r = await client.get(url, params={"name": name, "type": qt}, headers={"Accept": "application/dns-json"})
+                        if r.status_code == 200:
+                            return [a.get("data", "").strip('"') for a in (r.json().get("Answer") or [])]
+                    except Exception:
+                        continue
+                return []
 
             mx, txt, dmarc = await asyncio.gather(qdns(dom, "MX"), qdns(dom, "TXT"), qdns(f"_dmarc.{dom}", "TXT"))
-            rdap = await client.get(f"https://rdap.org/domain/{dom}")
             reg_date = ""
-            if rdap.status_code == 200:
-                for ev in (rdap.json().get("events") or []):
-                    if "registration" in (ev.get("eventAction") or "").lower():
-                        reg_date = ev.get("eventDate", "")
-                        break
+            for r_url in (f"https://rdap.org/domain/{dom}", f"https://pubapi.registry.google/rdap/domain/{dom}"):
+                try:
+                    rdap = await client.get(r_url, timeout=8.0)
+                    if rdap.status_code == 200:
+                        for ev in (rdap.json().get("events") or []):
+                            if "registration" in (ev.get("eventAction") or "").lower():
+                                reg_date = ev.get("eventDate", "")
+                                break
+                        if reg_date:
+                            break
+                except Exception:
+                    continue
             dmarc_pol = "missing"
             for dm in dmarc:
                 if "v=dmarc1" in dm.lower():
