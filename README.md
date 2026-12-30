@@ -69,6 +69,11 @@ For high-concurrency cloud extraction or scheduled pipelines via [Apify](https:/
 
 Sample CSV outputs are available in [`samples/`](samples/), with full curated B2B datasets available for [Active Tech Podcasts](https://stietz.gumroad.com/l/b2b-tech-podcasts) and [Hiring Tech Companies](https://stietz.gumroad.com/l/tech-hiring-signals).
 
+
+### Curated B2B Datasets & Samples
+Free CSV samples are included in [`samples/`](samples/) (`40 B2B Podcasts`, `25 Hiring Tech Companies`, `25 New Show HN Startups`).
+- **[499 Verified B2B Tech Leads Mega-Bundle (All 3 Full CSVs — $35, Save 40%)](https://stietz.gumroad.com/l/b2b-mega-bundle)**
+
 ## License
 
 MIT License — see [`LICENSE`](LICENSE).
